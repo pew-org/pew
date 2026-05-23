@@ -65,6 +65,9 @@ setup(
         'virtualenv>=1.11', 'virtualenv-clone>=0.2.5', 'setuptools>=17.1'
     ],
     extras_require={
+        ':python_version<"3.8"': [
+            'importlib-metadata'
+        ],
         ':sys_platform=="win32"': [
             'shellingham'
         ],
