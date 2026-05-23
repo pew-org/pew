@@ -713,13 +713,22 @@ def locate_python_cmd(argv):
     return LocatePython().run(argv)
 
 
-def version_cmd(argv):
-    """Prints current pew version"""
-    import pkg_resources
+def package_version(distribution):
+    try:
+        from importlib.metadata import PackageNotFoundError, version
+    except ImportError:
+        from importlib_metadata import PackageNotFoundError, version
 
     try:
-        __version__ = pkg_resources.get_distribution('pew').version
-    except pkg_resources.DistributionNotFound:
+        return version(distribution)
+    except PackageNotFoundError:
+        return None
+
+
+def version_cmd(argv):
+    """Prints current pew version"""
+    __version__ = package_version('pew')
+    if __version__ is None:
         __version__ = 'unknown'
         print('Setuptools has some issues here, failed to get our own package.', file=sys.stderr)
 

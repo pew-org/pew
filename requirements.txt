@@ -1,4 +1,5 @@
 setuptools>=17.1
+importlib-metadata ; python_version < "3.8"
 virtualenv>=1.11
 virtualenv-clone>=0.2.5
 pytest
