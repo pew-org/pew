@@ -535,7 +535,7 @@ Thanks also to Michael F. Lamb for his thought provoking gist and to Doug Hellma
 Rationale
 ---------
 
-Pew is written in pure python and leverages [inve](https://gist.github.com/datagrok/2199506): the idea for a better activate script.
+Pew is written in pure python and leverages [inve](https://gist.github.com/datagrok/2199506/df56e7ae35449b0b27035fa8be00e24bc49490bd): the idea for a better activate script.
 
 Pew was originally a rewrite of virtualenvwrapper, the advantage is that pew doesn't hook into a shell, but is only a set of commands, thus completely shell-agnostic:
 
