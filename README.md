@@ -288,6 +288,12 @@ Run a command in the given virtualenv.
 
 `usage: pew in [env] [command]`
 
+For non-interactive contexts such as cron, use `pew in` rather than
+`pew workon`. The `workon` command starts a subshell, while `pew in` runs the
+given command directly inside the selected environment:
+
+    * * * * /usr/local/bin/pew in myproject python3 /path/to/toggle.py
+
 ### rm ###
 
 Remove one or more environments, from the WORKON_HOME.
