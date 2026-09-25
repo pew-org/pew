@@ -267,8 +267,18 @@ project directory to associate with the new environment.')
 
 def rmvirtualenvs(envs):
     error_happened = False
-    for env in envs:
-        env = workon_home / env
+    for name in envs:
+        # pathlib treats Path(home) / "" as home itself; refuse so we never
+        # shutil.rmtree(WORKON_HOME) (see #213).
+        if not name:
+            err("ERROR: Invalid environment name %r." % (name,))
+            error_happened = True
+            continue
+        env = workon_home / name
+        if env.resolve() == workon_home.resolve():
+            err("ERROR: Refusing to remove WORKON_HOME (%s)." % env)
+            error_happened = True
+            continue
         if os.environ.get('VIRTUAL_ENV') == str(env):
             err("ERROR: You cannot remove the active environment (%s)." % env)
             error_happened = True
